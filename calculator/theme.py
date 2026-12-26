@@ -62,7 +62,7 @@ def get_theme(name: str) -> ThemeColors:
 def build_css(theme: ThemeColors, mode: str, history_open: bool = False) -> str:
     """Single <style> block parameterized by the active theme, mode width, and history panel state."""
     max_width = "640px" if mode == "scientific" else "360px"
-    panel_width = "260px" if history_open else "0px"
+    panel_width = "300px" if history_open else "0px"
     panel_padding = "1rem" if history_open else "0px"
 
     return f"""
@@ -187,6 +187,50 @@ div[class*="st-key-history-panel"] [data-testid="stCaptionContainer"] {{
     color: {theme.display_subtext};
     padding: 0 0.6rem 0.6rem 0.6rem;
     margin-top: -0.4rem;
+}}
+div[class*="st-key-history-panel"] .hist-entry-name {{
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: {theme.display_text};
+    padding: 0.25rem 0.6rem 0 0.6rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}}
+div[class*="st-key-history-panel"] div[data-testid="stPopover"] button,
+div[class*="st-key-history-panel"] div[class*="st-key-btn-hist-del-"] button {{
+    width: 100% !important;
+    aspect-ratio: unset !important;
+    border-radius: 0.45rem !important;
+    padding: 0.35rem 0.25rem !important;
+    font-size: 0.85rem !important;
+    text-align: center !important;
+    justify-content: center !important;
+    background-color: transparent !important;
+    color: {theme.display_subtext} !important;
+    border: none !important;
+}}
+div[class*="st-key-history-panel"] div[data-testid="stPopover"] button:hover {{
+    background-color: {theme.digit_bg_hover} !important;
+    color: {theme.display_text} !important;
+}}
+div[class*="st-key-history-panel"] div[class*="st-key-btn-hist-del-"] button:hover {{
+    background-color: rgba(255, 69, 58, 0.16) !important;
+    color: #FF453A !important;
+}}
+div[class*="st-key-btn-create-list"] button,
+div[class*="st-key-btn-hist-save-"] button {{
+    width: auto !important;
+    aspect-ratio: unset !important;
+    border-radius: 0.5rem !important;
+    padding: 0.4rem 0.9rem !important;
+    font-size: 0.85rem !important;
+    background-color: {theme.operator_bg} !important;
+    color: {theme.operator_text} !important;
+}}
+div[class*="st-key-btn-create-list"] button:hover,
+div[class*="st-key-btn-hist-save-"] button:hover {{
+    background-color: {theme.operator_bg_hover} !important;
 }}
 div[class*="st-key-btn-hist-toggle"] button {{
     position: fixed;

@@ -4,13 +4,23 @@
     "timestamp": "2026-12-26T10:14:46+05:00",
     "expression": "200 + 800",
     "result": "1000",
-    "memory": 0.0
+    "memory": 0.0,
+    "name": "Calcuation B",
+    "lists": [
+      "all",
+      "Electricity"
+    ]
   },
   {
     "id": "3bc301d0dade4dcbb087be23f8e9ba61",
     "timestamp": "2026-12-26T10:15:01+05:00",
     "expression": "1000 + 2000",
     "result": "3000",
-    "memory": 0.0
+    "memory": 0.0,
+    "name": "Expense A",
+    "lists": [
+      "all",
+      "Shopping"
+    ]
   }
 ]
